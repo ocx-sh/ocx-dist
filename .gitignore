@@ -1,0 +1,22 @@
+target/
+.task/
+
+# Claude Code local files
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/state/
+.claude/reports/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Agent worktrees and gitignored hex research lanes; .agents/memory/ is tracked.
+.agents/worktrees/
+.agents/research/
+
+# Serena MCP local cache
+.serena/

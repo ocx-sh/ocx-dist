@@ -1,0 +1,13 @@
+[package]
+name = "ocx_dist"
+description = "Plan, render and check release pipelines that distribute applications as OCX packages"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/ocx-sh/ocx-dist"
+homepage = "https://ocx.sh"
+publish = false
+
+[[bin]]
+name = "ocx-dist"
+path = "src/main.rs"

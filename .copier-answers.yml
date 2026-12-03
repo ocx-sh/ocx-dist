@@ -1,0 +1,19 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.3.6
+_src_path: https://github.com/ocx-sh/conventions.git
+bazel: false
+deep_os:
+- ubuntu-latest
+languages:
+- rust
+- shell
+maintainers:
+- michael-herwig
+profile: full
+repo_name: ocx-dist
+repo_owner: ocx-sh
+repo_workflows: false
+site: null
+submodules: false
+theme_bundle: false
+zizmor_ignore: []

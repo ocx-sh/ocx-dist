@@ -1,0 +1,47 @@
+# Seeded once by ocx-sh/conventions; this file belongs to the repo from here on.
+# The baseline tasks (setup, lock:check, secrets, baseline:check, release:prepare,
+# copier:update, ...) come from the template-owned taskfile below. Replace the
+# stub bodies with the repo's real commands; keep the task names (baseline:check
+# fails when one is missing) and keep every ci:* body exiting 0 until then.
+version: '3'
+
+includes:
+  baseline:
+    taskfile: ./taskfiles/baseline.taskfile.yml
+    flatten: true
+
+tasks:
+  verify:
+    desc: Full local gate, the same sequence CI runs
+    cmds:
+      - task: ci:lint
+      - task: ci:test
+
+  ci:lint:
+    desc: Lint and format checks
+    cmds:
+      - cargo fmt --check
+      - cargo clippy --locked --all-targets -- -D warnings
+
+  ci:test:
+    desc: Tests (JUnit XML goes to target/reports/junit/)
+    cmds:
+      # shortcut: no JUnit XML yet, switch to cargo-nextest (junit profile) with the first real test
+      - mkdir -p target/reports/junit
+      - cargo test --locked
+
+  ci:build:
+    desc: Build
+    cmds:
+      - cargo build --locked --release
+
+  ci:docs:
+    desc: Docs site build and Lighthouse gate
+    cmds:
+      - echo "no site lighthouse gate yet - wire site:lighthouse here"
+
+  ci:deep:
+    desc: Deep tier (nightly verify-deep); JUnit XML goes to target/reports/junit/
+    cmds:
+      - mkdir -p target/reports/junit
+      - echo "no deep tests yet - TODO wire the slow tier here"
